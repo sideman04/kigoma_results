@@ -9,6 +9,7 @@ import { RoleSidebar } from './RoleSidebar';
 import { RoleTopbar } from './RoleTopbar';
 import { ToastProvider, Toaster } from './ui';
 import { cn } from '../utils';
+import '../../../super-admin/components/layout.css';
 
 export interface RoleLayoutProps {
   groups: React.ComponentProps<typeof RoleSidebar>['groups'];

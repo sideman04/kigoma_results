@@ -9,7 +9,7 @@ import { Card, CardHeader, CardTitle, CardContent, Button, Badge } from '../../s
 import { RolePageHeader } from '../../shared/components/RoleTopbar';
 import { StatCard } from '../../shared/components/StatCard';
 import { StatusBadge } from '../../shared/components/StatusBadge';
-import { University, School, Users, ClipboardList, AlertCircle, CheckCircle, ArrowRight, Activity } from 'lucide-react';
+import { University, School, Users, ClipboardList, AlertCircle, CheckCircle, ArrowRight, Eye } from 'lucide-react';
 import { orgService, examinationService, submissionService } from '../../shared/services/api';
 import { useToast } from '../../shared/components/ui';
 
@@ -33,7 +33,7 @@ export default function CouncilDashboard() {
       <RolePageHeader
         title="Council Dashboard"
         description="Command centre for Kasulu TC. Monitor schools, examinations and submissions within your assigned council."
-        action={<Button variant="ghost" size="sm">View all reports</Button>}
+        action={<Button variant="ghost" size="sm" onClick={() => navigate('/council/reports')}>View all reports</Button>}
       />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
@@ -131,7 +131,7 @@ export default function CouncilDashboard() {
                         <td className="td text-sm text-neutral-600">{s.educationLevel}</td>
                         <td className="td"><Badge variant={s.status === 'active' ? 'success' : 'neutral'} size="sm">{s.status}</Badge></td>
                         <td className="td">
-                          <Button variant="ghost" size="sm" onClick={() => navigate(`/council/schools/${s.id}`)}><EyeIcon size={16} /></Button>
+                          <Button variant="ghost" size="sm" onClick={() => navigate(`/council/schools/${s.id}`)} aria-label={`View ${s.name}`}><Eye className="h-4 w-4" /></Button>
                         </td>
                       </tr>
                     ))
@@ -146,16 +146,15 @@ export default function CouncilDashboard() {
   );
 }
 
-function EyeIcon({ size = 16 }: { size?: number }) { return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={`h-${size} w-${size}`}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>; }
 function AttentionItem({ title, desc, to }: { title: string; desc: string; to: string }) {
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg border border-neutral-100 bg-neutral-50 cursor-pointer hover:bg-neutral-100 transition-colors">
+    <Link to={to} className="flex items-start gap-3 p-3 rounded-lg border border-neutral-100 bg-neutral-50 cursor-pointer hover:bg-neutral-100 transition-colors">
       <AlertCircle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
       <div>
         <p className="text-sm font-medium text-neutral-900">{title}</p>
         <p className="text-xs text-neutral-500">{desc}</p>
       </div>
       <ArrowRight className="h-3.5 w-3.5 text-neutral-400 ml-auto" />
-    </div>
+    </Link>
   );
 }

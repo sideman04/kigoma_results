@@ -134,7 +134,7 @@ export default function SuperAdminDashboard() {
       <PageHeader
         title="System Dashboard"
         description="Coordinate examination operations, performance and publication across Kigoma Region."
-        action={<Button variant="ghost" size="sm">Refresh</Button>}
+        action={<Button variant="ghost" size="sm" onClick={loadSystemSnapshot}>Refresh</Button>}
       />
 
       {/* System overview metrics */}

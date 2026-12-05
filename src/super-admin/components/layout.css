@@ -41,7 +41,13 @@
 .super-admin-layout .page-head h2 { font-size: clamp(1.35rem, 2vw, 1.75rem); letter-spacing: -.025em; }
 .role-layout .page-head p,
 .super-admin-layout .page-head p { max-width: 68ch; line-height: 1.55; }
-.stat-card { min-height: 116px; transition: transform .18s, box-shadow .18s; }
+.stat-card {
+  min-height: 116px;
+  min-width: 0;
+  transition: transform .18s, box-shadow .18s;
+}
+.stat-card p:last-child { overflow-wrap: anywhere; }
+.stat-card p:nth-last-of-type(1):not(:last-child) { overflow-wrap: anywhere; }
 .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(22, 55, 39, .07); }
 .stat-card-icon { color: #167344; background: #eff9f1; }
 .stat-card.bg-amber-50 .stat-card-icon { color: #a16207; background: #fff8e6; }
@@ -119,7 +125,10 @@
 }
 
 @media (max-width: 767px) {
-  .topbar > div { padding: 12px 16px !important; }
+  .topbar { position: sticky; }
+  .topbar > div { min-height: 68px; padding: 12px 16px !important; }
+  .topbar-right { margin-left: auto; }
+  .topbar-right .search-wrap { display: none; }
   .layout-content .page-head { align-items: stretch; gap: 16px; }
   .layout-content .page-head > :last-child { width: 100%; margin-left: 0; }
   .layout-content .page-head > :last-child > * { max-width: 100%; }
@@ -133,9 +142,33 @@
 
 @media (max-width: 480px) {
   .layout-content { padding: 16px 12px 32px; }
+  .role-layout .page-head,
+  .super-admin-layout .page-head { margin-bottom: 20px; }
+  .role-layout .page-head h2,
+  .super-admin-layout .page-head h2 { font-size: 1.25rem; }
+  .role-layout .page-head p,
+  .super-admin-layout .page-head p { font-size: 0.8125rem; }
+  .role-layout .page-head > :last-child,
+  .super-admin-layout .page-head > :last-child { width: 100%; }
+  .role-layout .page-head > :last-child > *,
+  .super-admin-layout .page-head > :last-child > * { width: 100%; }
   .role-layout .card,
   .super-admin-layout .card { padding: 16px !important; }
   .layout-content .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
   .layout-content .grid.grid-cols-2.md\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .role-layout .topbar-right .search-wrap { display: none; }
+  .role-layout .card,
+  .super-admin-layout .card { overflow: hidden; }
+  .role-layout .card-header,
+  .super-admin-layout .card-header,
+  .role-layout [class*="card-header"],
+  .super-admin-layout [class*="card-header"] { align-items: flex-start; }
+  .role-layout table,
+  .super-admin-layout table { min-width: 650px; }
+}
+
+@media (max-width: 360px) {
+  .layout-content .grid.grid-cols-2,
+  .layout-content .grid.grid-cols-2.md\:grid-cols-4 { grid-template-columns: minmax(0, 1fr) !important; }
+  .topbar .page-title p { display: none; }
 }

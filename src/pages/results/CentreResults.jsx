@@ -66,7 +66,7 @@ export default function CentreResults() {
     );
   }
 
-  const { school, candidates, divisionSummary, summary, subjects, gpa } = data;
+  const { school, candidates, divisionSummary, summary, subjects, gpa, rankings } = data;
   const found = wanted && candidates.some((c) => c.cno === wanted);
   const subjectPerformance = subjects.map((subject) => {
     const gradePoints = Object.entries(subject.grades)
@@ -149,6 +149,8 @@ export default function CentreResults() {
             <table className="necta-table performance-overall">
               <tbody>
                 <tr><td className="left">EXAMINATION CENTRE REGION</td><td colSpan="2">KIGOMA</td></tr>
+                <tr><td className="left">REGIONAL RANK</td><td colSpan="2">{rankings?.regional ? `${rankings.regional.rank}/${rankings.regional.total}` : '-'}</td></tr>
+                <tr><td className="left">COUNCIL RANK</td><td colSpan="2">{rankings?.council ? `${rankings.council.rank}/${rankings.council.total}` : '-'}</td></tr>
                 <tr><td className="left">TOTAL PASSED CANDIDATES</td><td colSpan="2">{totalPassed}</td></tr>
                 <tr>
                   <td className="left">EXAMINATION CENTRE GPA</td>

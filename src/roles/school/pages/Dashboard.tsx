@@ -3,24 +3,15 @@
  * Role scope: assigned school only.
  */
 
-import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent, Button } from '../../shared/components/ui';
 import { RolePageHeader } from '../../shared/components/RoleTopbar';
 import { StatCard } from '../../shared/components/StatCard';
 import { StatusBadge } from '../../shared/components/StatusBadge';
-import { School, Users, Building, ClipboardList, AlertCircle, CheckCircle, ArrowRight, Activity } from 'lucide-react';
-import { orgService } from '../../shared/services/api';
-import { useToast } from '../../shared/components/ui';
+import { School, Users, UserCircle, ClipboardList, AlertCircle, CheckCircle, ArrowRight } from 'lucide-react';
 
 export default function SchoolDashboard() {
-  const { toast } = useToast();
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setLoading(false);
-  }, []);
 
   return (
     <div className="space-y-6">
@@ -99,10 +90,10 @@ export default function SchoolDashboard() {
                 <Users className="mr-2 h-4 w-4" /> Manage students
               </Button>
               <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => navigate('/school/teachers')}>
-                <UserCircleIcon /> Manage teachers
+                <UserCircle className="mr-2 h-4 w-4" /> Manage teachers
               </Button>
               <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => navigate('/school/review')}>
-                <CheckIcon /> School-level review
+                <CheckCircle className="mr-2 h-4 w-4" /> School-level review
               </Button>
             </div>
           </CardContent>
@@ -128,17 +119,15 @@ export default function SchoolDashboard() {
   );
 }
 
-function UserCircleIcon() { return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /></svg>; }
-function CheckIcon() { return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>; }
 function AttentionItem({ title, desc, to }: { title: string; desc: string; to: string }) {
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg border border-neutral-100 bg-neutral-50 cursor-pointer hover:bg-neutral-100 transition-colors">
+    <Link to={to} className="flex items-start gap-3 p-3 rounded-lg border border-neutral-100 bg-neutral-50 cursor-pointer hover:bg-neutral-100 transition-colors">
       <AlertCircle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
       <div>
         <p className="text-sm font-medium text-neutral-900">{title}</p>
         <p className="text-xs text-neutral-500">{desc}</p>
       </div>
       <ArrowRight className="h-3.5 w-3.5 text-neutral-400 ml-auto" />
-    </div>
+    </Link>
   );
 }

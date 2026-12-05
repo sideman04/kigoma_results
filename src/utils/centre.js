@@ -71,6 +71,25 @@ export function buildCentre(code) {
   const complete = sitting.filter((r) => r.division !== 'INC');
   const gpa = complete.length ? complete.reduce((a, r) => a + r.gpa, 0) / complete.length : 0;
 
+  const schoolGpas = SCHOOLS.map((item) => {
+    const itemRows = RESULTS.filter((r) => r.student.schoolId === item.id);
+    const itemSitting = itemRows.filter((r) => !absentAll(r));
+    const itemComplete = itemSitting.filter((r) => r.division !== 'INC');
+    const itemGpa = itemComplete.length
+      ? itemComplete.reduce((sum, r) => sum + r.gpa, 0) / itemComplete.length
+      : 0;
+    return { school: item, gpa: itemGpa };
+  }).filter((item) => item.gpa > 0)
+    .sort((a, b) => a.gpa - b.gpa);
+
+  const regionalRank = schoolGpas.findIndex((item) => item.school.id === school.id) + 1;
+  const councilSchools = schoolGpas.filter((item) => item.school.council === school.council);
+  const councilRank = councilSchools.findIndex((item) => item.school.id === school.id) + 1;
+  const rankings = {
+    regional: { rank: regionalRank, total: schoolGpas.length },
+    council: { rank: councilRank, total: councilSchools.length },
+  };
+
   const subjects = SUBJECTS.map((sub) => {
     const marks = rows.map((r) => r.student.marks[sub.code] ?? null);
     const grades = { A: 0, B: 0, C: 0, D: 0, F: 0 };
@@ -91,5 +110,5 @@ export function buildCentre(code) {
     };
   });
 
-  return { school, candidates, divisionSummary, summary, subjects, gpa };
+  return { school, candidates, divisionSummary, summary, subjects, gpa, rankings };
 }

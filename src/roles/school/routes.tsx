@@ -46,7 +46,7 @@ const SCHOOL_GROUPS = [
     ],
   },
   { label: 'Reports', items: [{ to: '/school/reports', label: 'Reports', icon: 'FileText' }] },
-  { label: 'Account', items: [{ to: '/school/notifications', label: 'Notifications', icon: 'Bell' }, { to: '/school/profile', label: 'Profile', icon: 'UserCircle' }] },
+  { label: 'Account', items: [{ to: '/school/notifications', label: 'Notifications', icon: 'Bell' }] },
 ];
 
 export const schoolRoutes = [
